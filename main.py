@@ -1,3 +1,8 @@
+import sys
+import os
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from task_utils import (
     add_task,
     mark_task_as_complete,
@@ -5,7 +10,6 @@ from task_utils import (
     calculate_progress,
     tasks
 )
-
 def main():
     while True:
         print("--------------------------------")

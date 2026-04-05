@@ -4,13 +4,22 @@ from datetime import datetime
 # VALIDATION FUNCTIONS
 # =========================
 def validate_task_title(title):
-    if not title or len(title.strip()) == 0:
+    if not title:
         raise ValueError("Title cannot be empty")
+    
+    if len(title.strip()) == 0:
+        raise ValueError("Title cannot be empty")
+    
     return title.strip()
 
+
 def validate_task_description(description):
-    if not description or len(description.strip()) == 0:
+    if not description:
         raise ValueError("Description cannot be empty")
+    
+    if len(description.strip()) == 0:
+        raise ValueError("Description cannot be empty")
+    
     return description.strip()
 
 def validate_due_date(due_date):
@@ -101,7 +110,8 @@ def main():
                 print(f"{i}. {task['title']} (Completed: {task['completed']})")
 
             try:
-                index = int(input("Enter task index: "))
+                # index = int(input("Enter task index: "))
+                index = int(input("Enter task index: ")) - 1
                 mark_task_as_complete(index)
             except ValueError:
                 print("Invalid input. Please enter a number.")
